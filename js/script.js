@@ -44,7 +44,7 @@ function goScene(n) {
   if (plateOf[n] != station) { station = plateOf[n]; moveCamera() }
   if (n == 0) setupShelf()
   if (n == 1) { turns = 0; quarter = -1; dir = 0; results.speeds = []; results.fast = 0 }
-  if (n == 2) { temp = 72; inBand = 0; results.over = 0; $("bracket").style.bottom = (bean.lo - 70) / 30 * 100 + "%"; $("bracket").style.height = (bean.hi - bean.lo) / 30 * 100 + "%"; $("bracketText").innerHTML = bean.lo + "–" + bean.hi + "° for " + bean.name.split(" ")[0] }
+  if (n == 2) { temp = 72; inBand = 0; results.over = 0; $("bracket").style.bottom = (bean.lo - 70) / 30 * 100 + "%"; $("bracket").style.height = (bean.hi - bean.lo) / 30 * 100 + "%"; $("bracketText").innerHTML = bean.lo + "-" + bean.hi + "° for " + bean.name.split(" ")[0] }
   if (n == 3) { phase = "bloom"; poured = 0; level = 0; spilled = 0; results.interrupt = 0; results.overflow = 0 }
   if (n == 4) {
     $("plateNo3").innerHTML = "Plate V <span>of VI</span>"
@@ -136,7 +136,9 @@ function grind() {
   if (step == 2) return
   if (dir == 0) dir = step
   if (step != dir) return   
-  quarterTurn(lastQ ? (Date.now() - lastQ) / 1000 : 99)
+  let secs = 99
+  if (lastQ) secs = (Date.now() - lastQ) / 1000
+  quarterTurn(secs)
   quarter = q
   lastQ = Date.now()
 }
@@ -176,7 +178,8 @@ function heat(dt, t) {
   if (temp > bean.hi) results.over = Math.max(results.over, temp - bean.hi)
   $("mercury").style.height = (temp - 70) / 30 * 100 + "%"
   $("tempText").innerHTML = Math.round(temp) + "°"
-  $("glow").style.opacity = down ? 1 : 0
+  if (down) $("glow").style.opacity = 1
+  else $("glow").style.opacity = 0
   let k = $("kettleHeat")
   if (down && temp > 90) k.style.transform = "translate(" + (Math.random() * 2 - 1) + "px, 0)"   // rattle
   else k.style.transform = ""
@@ -212,8 +215,12 @@ function brew(dt, t) {
   let f = dt * 60
   let d = $("dripper").getBoundingClientRect()
   let st = $("pourStage").getBoundingClientRect(), kp = $("kettlePour")
-  let spoutX = st.left + kp.offsetLeft + kp.offsetWidth * (down ? 0.01 : 0.03)
-  let spoutY = st.top + kp.offsetTop + kp.offsetHeight * (down ? 0.73 : 0.25)
+  let spoutX = st.left + kp.offsetLeft + kp.offsetWidth * 0.03
+  let spoutY = st.top + kp.offsetTop + kp.offsetHeight * 0.25
+  if (down) {
+    spoutX = st.left + kp.offsetLeft + kp.offsetWidth * 0.01
+    spoutY = st.top + kp.offsetTop + kp.offsetHeight * 0.73
+  }
   let overCone = spoutX > d.left + d.width * 0.08 && spoutX < d.left + d.width * 0.6
   let flow = 0
 
@@ -227,7 +234,9 @@ function brew(dt, t) {
       if (overCone) { level += flow; poured += flow }
       else { spilled += flow; puddle(spoutX) }
     }
-    if (level > 0) level -= Math.min(level, (phase == "rest" ? 0.03 : 0.12) * f)
+    let drain = 0.12
+    if (phase == "rest") drain = 0.03
+    if (level > 0) level -= Math.min(level, drain * f)
     if (level > MAX) {
       spilled += level - MAX
       level = MAX
@@ -249,8 +258,13 @@ function brew(dt, t) {
 
   if (scene == 4) {
     let slow = Date.now() < slowUntil
-    waitT += slow ? dt * 0.3 : dt
-    level -= Math.min(level, (slow ? rate * 0.3 : rate) * dt)
+    if (slow) {
+      waitT += dt * 0.3
+      level -= Math.min(level, rate * 0.3 * dt)
+    } else {
+      waitT += dt
+      level -= Math.min(level, rate * dt)
+    }
     if (!slow) say(hints[4])
     if (Math.random() < 0.02) blip(drip)
     if (level <= 0.01 && waitT >= 12) {
@@ -260,7 +274,9 @@ function brew(dt, t) {
       say("done.")
       setTimeout(function () { goScene(5) }, 1500)
     }
-    steam(d.left + d.width * 0.2, d.top - 4, weather == "cold" ? 0.9 : 0.6, t)
+    let amount = 0.6
+    if (weather == "cold") amount = 0.9
+    steam(d.left + d.width * 0.2, d.top - 4, amount, t)
   }
 
   $("coffee").style.height = Math.min((poured - level) / 260, 1) * 30 + "%"
@@ -270,7 +286,8 @@ function brew(dt, t) {
   if (p > 0) {
     let y = bottom - (bottom - top) * p
     let w = 0.095 + 0.12 * p   // half width at the water line, as a fraction of the dripper
-    ctx.fillStyle = phase == "bloom" && poured < 8 ? "rgba(140,190,210,.8)" : "rgba(153,90,43,.9)"
+    ctx.fillStyle = "rgba(153,90,43,.9)"
+    if (phase == "bloom" && poured < 8) ctx.fillStyle = "rgba(140,190,210,.8)"
     ctx.beginPath()
     ctx.moveTo(d.left + d.width * (0.345 - w), y)
     ctx.lineTo(d.left + d.width * (0.345 + w), y)
@@ -296,7 +313,8 @@ function brew(dt, t) {
   }
   // water stream
   if (scene == 3 && down) {
-    let endY = overCone ? top + d.height * 0.06 : $("pourStage").getBoundingClientRect().bottom
+    let endY = $("pourStage").getBoundingClientRect().bottom
+    if (overCone) endY = top + d.height * 0.06
     ctx.strokeStyle = "rgba(140,190,210,.9)"
     ctx.lineWidth = 2 + flow * 7
     ctx.beginPath()
@@ -356,7 +374,8 @@ function taste() {
   avg = avg / s.length
   for (let i = 0; i < s.length; i++) spread += Math.abs(s[i] - avg)
   spread = spread / s.length
-  let even = s.length > 0 ? Math.max(0, Math.round((1 - spread / avg) * 100)) : 100
+  let even = 100
+  if (s.length > 0) even = Math.max(0, Math.round((1 - spread / avg) * 100))
   if (even < 45) { score -= 12; problems.push("a bit bitter (uneven grind)") }
   if (results.fast > 4) { score -= 10; problems.push("dusty and bitter (you rushed the grinder)") }
   if (results.over > 2) { score -= 6; problems.push("a little harsh (the water was too hot)") }
@@ -378,7 +397,10 @@ function taste() {
   if (weather == "cold") when += " cold out, good day for it."
   $("cardBean").innerHTML = bean.name
   $("cardWhen").innerHTML = bean.roast + " roast, " + when
-  $("cardList").innerHTML = "<li><b>grind</b>" + even + "% steady</li><li><b>water</b>" + results.temp + "°</li><li><b>bloom</b>" + results.bloom + " g, 15 s</li><li><b>ratio</b>1:" + (results.poured / 15).toFixed(1) + "</li><li><b>patience</b>" + (results.fidgets == 0 ? "perfect" : results.fidgets + (results.fidgets == 1 ? " fidget" : " fidgets")) + "</li>"
+  let patience = "perfect"
+  if (results.fidgets == 1) patience = "1 fidget"
+  if (results.fidgets > 1) patience = results.fidgets + " fidgets"
+  $("cardList").innerHTML = "<li><b>grind</b>" + even + "% steady</li><li><b>water</b>" + results.temp + "°</li><li><b>bloom</b>" + results.bloom + " g, 15 s</li><li><b>ratio</b>1:" + (results.poured / 15).toFixed(1) + "</li><li><b>patience</b>" + patience + "</li>"
   $("cardNotes").innerHTML = text   // ratio assumes 15g of coffee but i never actually ask for that lol
   $("cardScore").innerHTML = score
   setTimeout(function () { $("card").className = "tasting show"; shownAt = performance.now() }, 900)
@@ -431,7 +453,8 @@ function drawParts() {
     p.life++
     p.x += p.vx
     p.y += p.vy
-    p.vy += p.type == "dust" ? 0.05 : 0.25
+    if (p.type == "dust") p.vy += 0.05
+    else p.vy += 0.25
     if (p.type == "bean") {
       ctx.save()
       ctx.translate(p.x, p.y)
@@ -497,7 +520,8 @@ window.addEventListener("keydown", function (e) {
     pickBean()
   }
   if (scene == 1 && e.key == "ArrowRight") quarterTurn(0.6)
-  if (scene == 3 && (e.key == "ArrowLeft" || e.key == "ArrowRight")) $("kettlePour").style.left = $("kettlePour").offsetLeft + (e.key == "ArrowLeft" ? -20 : 20) + "px"
+  if (scene == 3 && e.key == "ArrowLeft") $("kettlePour").style.left = $("kettlePour").offsetLeft - 20 + "px"
+  if (scene == 3 && e.key == "ArrowRight") $("kettlePour").style.left = $("kettlePour").offsetLeft + 20 + "px"
 })
 window.addEventListener("keyup", function (e) {
   if (e.key == " ") { down = false; if (scene == 3) endOfPour() }
@@ -506,7 +530,8 @@ window.addEventListener("keyup", function (e) {
 $("soundBtn").addEventListener("click", function (e) {
   e.preventDefault()
   soundOn = !soundOn
-  this.innerHTML = soundOn ? "sound: on" : "sound: off"
+  if (soundOn) this.innerHTML = "sound: on"
+  else this.innerHTML = "sound: off"
   hiss.pause(); pourSnd.pause()
 })
 $("againBtn").addEventListener("click", function (e) {
@@ -524,7 +549,9 @@ $("againBtn").addEventListener("click", function (e) {
 function niceTime(d) {
   let h = d.getHours() % 12, m = d.getMinutes()
   if (h == 0) h = 12
-  return h + ":" + (m < 10 ? "0" + m : m) + (d.getHours() >= 12 ? " pm" : " am")
+  if (m < 10) m = "0" + m
+  if (d.getHours() >= 12) return h + ":" + m + " pm"
+  return h + ":" + m + " am"
 }
 setInterval(function () { $("clock").innerHTML = niceTime(new Date()) }, 1000)
 $("clock").innerHTML = niceTime(new Date())
