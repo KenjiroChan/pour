@@ -1,0 +1,138 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: 'Fraunces', Georgia, serif;
+  color: #4f4c46;
+  background-color: #f6f3ee;
+  user-select: none;
+  touch-action: none;
+  transition: background-color 2s;
+}
+body.cold { background-color: #f1f2f0; }
+body.hot { background-color: #f8f1e8; }
+a { color: #4f4c46; }
+.pencil { font-family: 'Kalam', cursive; position: absolute; }
+
+.corner { position: fixed; top: 2.6vh; right: 5vw; z-index: 40; font-family: 'Kalam', cursive; font-size: 16px; color: #9c958b; }
+.corner span { margin-right: 14px; }
+.credit {position:fixed; right:5vw; bottom:2.4vh; font-size:12px; color:#9c958b; z-index:40}
+
+.note {
+  position: fixed;
+  left: 9vw;
+  top: 14vh;
+  width: 300px;
+  z-index: 30;
+  font-family: 'Kalam', cursive;
+  font-size: 22px;
+  line-height: 1.3;
+}
+.note.warn { color: #d22732; }
+.scene-1 .note { left: 11vw; top: 22vh; }   /* just eyeballed these */
+.scene-5 .note { display: none; }
+.thought { position: fixed; top: 11vh; width: 100%; text-align: center; font-family: 'Kalam', cursive; font-weight: 300; font-size: 25px; color: #9c958b; z-index: 30; }
+
+/* the 5 plates sit side by side and js slides them */
+#world {
+  display: flex;
+  width: 500vw;
+  height: 100vh;
+  transition: transform 1.4s ease-in-out;
+}
+.station { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+.frame { position: absolute; top: 7vh; left: 5vw; right: 5vw; bottom: 13vh; border: 1px solid #e2dbcf; border-radius: 4px; }
+.stage { position: absolute; left: 8vw; right: 8vw; bottom: 19vh; height: 62vh; }
+.counter { position: absolute; left: -2%; right: -2%; bottom: -14px; height: 14px; border-radius: 7px; background-color: #e9e3d9; }
+.caption { position: absolute; left: 5vw; bottom: 6vh; font-size: 22px; }
+.caption b { font-size: 13px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; margin-right: 14px; }
+.caption span { color: #9c958b; }
+
+/* 1 */
+.bags { position: absolute; left: 2%; bottom: 0; width: 56%; display: flex; justify-content: space-between; align-items: flex-end; }
+.bag { width: 19%; cursor: grab; transition: transform .45s; z-index: 3; position: relative; }
+.bag.dragging { transition: none; z-index: 10; }
+.bag img{ width:100%; display:block; pointer-events:none }
+.bag p { font-family: 'Kalam', cursive; font-size: 16px; text-align: center; margin-top: 20px; line-height: 1.15; }
+.bag small { color: #9c958b; font-size: 13px; }
+.dragging p, .tipped p { visibility: hidden; }
+#lastCup { left: 2%; top: 4%; font-size: 17px; color: #9c958b; }
+
+/* 2 */
+.grinder { position: absolute; bottom: 0; }
+.grinder img { display: block; width: 100%; pointer-events: none; }
+.grinder .crank { position: absolute; left: 0; top: 0; transform-origin: 38.6% 22%; transition: transform .15s; }
+.grinder.small { right: 8%; width: 22.6vh; }
+.grinder.big { left: 50%; width: 38.4vh; margin-left: -19.2vh; }
+.bar { position: absolute; right: 2%; bottom: 46%; width: 240px; height: 4px; border-radius: 2px; background-color: #e2dbcf; }
+#bar { width: 0%; height: 100%; border-radius: 2px; background-color: #995a2b; }
+#speed { right: 2%; bottom: 38%; width: 240px; color: #9c958b; font-size: 16px; }
+
+/* 3 */
+.kettle-spot { position: absolute; left: 16%; bottom: 0; width: 42%; }
+.kettle-spot img { display: block; width: 100%; position: relative; z-index: 2; }
+#glow { position: absolute; left: 22%; right: 12%; bottom: -16px; height: 18px; border-radius: 9px; background-color: #f0a35e; opacity: 0; transition: opacity .4s; }
+.thermo { position: absolute; right: 24%; bottom: 0; height: 80%; width: 56px; }
+.tube { position: absolute; left: 14px; top: 0; bottom: 40px; width: 28px; background-color: white; border: 4px solid #c6cdc9; border-radius: 14px; overflow: hidden; }
+#mercury { position: absolute; left: 0; right: 0; bottom: 0; height: 10%; background-color: #d22732; }
+.bulb { position: absolute; left: 2px; bottom: 0; width: 52px; height: 52px; border-radius: 50%; background-color: #d22732; border: 4px solid #c6cdc9; }
+#bracket { position: absolute; left: 64px; width: 18px; border: 2px solid #4f4c46; border-left: none; border-radius: 0 6px 6px 0; }
+#bracketText { position: absolute; left: 28px; top: -12px; font-family: 'Kalam', cursive; font-size: 17px; white-space: nowrap; }
+#tempText { right: 150%; top: 6%; font-size: 30px; }
+
+/* 4 */
+#pourStage { cursor: none; }
+.rig { position: absolute; left: 50%; bottom: 0; height: 60vh; width: 42vh; margin-left: -21vh; }
+.scale { position: absolute; left: 2%; width: 96%; bottom: 0; height: 7%; background-color: #4f4c46; border-radius: 10px; }
+#scaleText { position: absolute; right: 7%; top: 22%; bottom: 22%; width: 36%; border-radius: 4px; background-color: #c6cdc9; font-family: 'Courier New', monospace; font-weight: bold; font-size: 17px; text-align: center; }
+.dripper { position: absolute; left: 14%; bottom: 7%; width: 86%; }
+.dripper img { display: block; width: 100%; }
+#coffee { position: absolute; left: 0; bottom: 0; width: 100%; height: 0%; overflow: hidden; }
+#coffee img { position: absolute; left: 0; bottom: 0; }
+#kettlePour { position: absolute; top: -14%; left: 62%; width: 18%; transform-origin: 75% 55%; transition: transform .3s, opacity .7s; z-index: 5; pointer-events: none; }
+#kettlePour.pouring { transform: rotate(-28deg); }
+#kettlePour.away { opacity: 0; }
+#bloomTimer { right: 12%; top: 18%; font-size: 40px; }
+#puddle { position: absolute; bottom: 18vh; /* close enough */ left: 50%; width: 0; height: 0; border-radius: 50%; background-color: rgba(140,190,210,.5); z-index: 3; }
+
+/* 6 */
+.cup { position: absolute; left: 8%; bottom: 0; width: 36%; }
+.tasting { position: absolute; right: 4%; bottom: 0; width: 470px; font-family: 'Kalam', cursive; font-size: 21px; opacity: 0; transition: opacity 1s; }
+.tasting.show { opacity: 1; }
+.t-name { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: 34px; }
+.t-when { font-size: 16px; color: #9c958b; margin-bottom: 10px; }
+#cardList { list-style: none; font-size: 19px; }
+#cardList b { font-weight: normal; color: #9c958b; display: inline-block; width: 92px; }
+.t-score { display: inline-block; font-size: 38px; color: #d22732; padding: 6px 20px; margin: 10px 0; }
+#history { left: 2%; top: 2%; font-size: 16px; color: #9c958b; }
+
+#fx { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 20; }
+
+/* phones */
+@media (max-width: 700px) {
+  #world { flex-direction: column; width: 100vw; height: 500vh; }
+  .frame { left: 4vw; right: 4vw; top: 9vh; }
+  .stage { left: 4vw; right: 4vw; height: 52vh; bottom: 20vh; }
+  .note, .scene-1 .note { left: 8vw; top: 11vh; width: 80vw; font-size: 19px; }
+  .thought { top: 20vh; font-size: 20px; }
+  .caption { left: 6vw; font-size: 17px; }
+  .credit { left: 6vw; font-size: 11px; }
+  #weather { display: none; }
+  .bags { width: 100%; left: 0; bottom: 60%; }
+  .bag { width: 21%; }
+  .bag p { font-size: 13px; margin-top: 8px; }
+  .grinder.small { right: auto; left: 50%; width: 14.6vh; margin-left: -7.3vh; }
+  .grinder.big { width: 24.1vh; margin-left: -12vh; }
+  .bar { right: auto; left: 4%; bottom: 76%; width: 180px; }
+  #speed { right: auto; left: 4%; bottom: 68%; }
+  .kettle-spot { left: 0; width: 52%; }
+  .thermo { right: 30%; height: 66%; }
+  #bracketText { font-size: 13px; white-space: normal; width: 62px; }
+  #tempText { right: auto; left: -40%; top: -16%; font-size: 24px; }
+  .rig { height: 40vh; width: 28vh; margin-left: -14vh; }
+  #scaleText { font-size: 13px; }
+  #kettlePour { width: 40%; top: -18%; }
+  #bloomTimer { right: auto; left: 4%; top: 34%; font-size: 30px; }
+  .cup, #history { display: none; }
+  .tasting { left: 4%; width: auto; }
+  .t-name { font-size: 26px; }
+}

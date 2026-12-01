@@ -1,0 +1,70 @@
+{
+  "beans": [
+    {
+      "id": "ethiopia",
+      "name": "Ethiopia Yirgacheffe",
+      "roast": "light roast",
+      "notes": [
+        "jasmine",
+        "lemon",
+        "honey"
+      ],
+      "temp": [
+        93,
+        96
+      ],
+      "tint": "hue-rotate(150deg) saturate(.6)"
+    },
+    {
+      "id": "colombia",
+      "name": "Colombia Huila",
+      "roast": "medium roast",
+      "notes": [
+        "caramel",
+        "red apple",
+        "cocoa"
+      ],
+      "temp": [
+        91,
+        94
+      ],
+      "tint": "hue-rotate(-25deg) saturate(1.2)"
+    },
+    {
+      "id": "brazil",
+      "name": "Brazil Cerrado",
+      "roast": "medium-dark roast",
+      "notes": [
+        "chocolate",
+        "hazelnut",
+        "brown sugar"
+      ],
+      "temp": [
+        88,
+        92
+      ],
+      "tint": "none"
+    },
+    {
+      "id": "kenya",
+      "name": "Kenya Nyeri",
+      "roast": "light roast",
+      "notes": [
+        "blackcurrant",
+        "grapefruit",
+        "brown sugar"
+      ],
+      "temp": [
+        93,
+        96
+      ],
+      "tint": "hue-rotate(230deg) saturate(.5)"
+    }
+  ],
+  "thoughts": [
+    "the only part of the day that doesn't go faster if you try harder.",
+    "nothing to answer. nothing to submit.",
+    "you can smell it before it's ready.",
+    "it'll be ready when it's ready."
+  ]
+}

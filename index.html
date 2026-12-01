@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>pour. — a slow coffee</title>
+  <link rel="icon" href="assets/img/bean.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=Kalam:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="scene-0">
+
+  <div class="corner"><span id="clock"></span> <span id="weather"></span> <a href="#" id="soundBtn">sound: on</a></div>
+  <!-- <div class="hud"><h1>pour.</h1><button class="pill">sound on</button></div> -->
+
+  <p class="note" id="note"></p>
+    <p class="thought" id="thought"></p>
+
+  <div id="world">
+    <!-- PLATE I -->
+    <section class="station">
+      <div class="frame"></div>
+      <div class="stage">
+        <div class="counter"></div>
+        <div class="bags" id="shelf"></div>
+        <div class="grinder small" id="grinder0"><img src="assets/img/grinder.png" alt="hand grinder"><img class="crank" src="assets/img/crank.png" alt=""></div>
+        <p class="pencil" id="lastCup"></p>
+      </div>
+      <p class="caption"><b>Plate I <span>of VI</span></b> <i>Four bags of beans, and a grinder.</i></p>
+    </section>
+
+    <!-- PLATE II -->
+    <section class="station">
+      <div class="frame"></div>
+      <div class="stage">
+        <div class="counter"></div>
+        <div class="grinder big" id="grinder">
+          <img src="assets/img/grinder.png" alt="hand grinder">
+          <img class="crank" id="crank" src="assets/img/crank.png" alt="the handle">
+        </div>
+        <div class="bar"><div id="bar"></div></div>
+        <p class="pencil" id="speed">0 turns a second</p>
+      </div>
+      <p class="caption"><b>Plate II <span>of VI</span></b> <i>The grinder, being turned.</i></p>
+    </section>
+
+    <!-- PLATE III -->
+    <section class="station" id="st2">
+      <div class="frame"></div>
+      <div class="stage">
+        <div class="counter"></div>
+        <div class="kettle-spot"><img id="kettleHeat" src="assets/img/kettle.png" alt="kettle"><div id="glow"></div></div>
+        <div class="thermo">
+          <div class="tube"><div id="mercury"></div></div>
+          <div id="bracket"><span id="bracketText"></span></div>
+          <div class="bulb"></div>
+          <p class="pencil" id="tempText">72°</p>
+        </div>
+      </div>
+      <p class="caption"><b>Plate III <span>of VI</span></b> <i>The kettle, warming up.</i></p>
+    </section>
+
+    <!-- PLATE IV and V (same spot) -->
+    <section class="station">
+      <div class="frame"></div>
+      <div id="puddle"></div>
+      <div class="stage" id="pourStage">
+        <div class="counter"></div>
+        <div class="rig">
+          <div class="scale"><span id="scaleText">0.0 g</span></div>
+          <div class="dripper" id="funnelBox"> <!-- was a funnel before, didnt rename -->
+            <img id="dripper" src="assets/img/dripper.png" alt="V60 on a glass server">
+            <div id="coffee"><img src="assets/img/coffee.png" alt=""></div>
+          </div>
+        </div>
+        <img id="kettlePour" src="assets/img/kettle.png" alt="">
+        <p class="pencil" id="bloomTimer"></p>
+      </div>
+      <p class="caption"><b id="plateNo3">Plate IV <span>of VI</span></b> <i id="plateTitle3">The dripper, being filled.</i></p>
+    </section>
+
+    <!-- PLATE VI -->
+    <section class="station">
+      <div class="frame"></div>
+      <div class="stage">
+        <div class="counter"></div>
+        <img class="cup" id="mug" src="assets/img/cup.png" alt="red coffee cup">  <!-- id is still mug from v1 -->
+        <div class="tasting" id="card">
+          <p class="t-name" id="cardBean"></p>
+          <p class="t-when" id="cardWhen"></p>
+          <ul id="cardList"></ul>
+          <p id="cardNotes"></p>
+          <p class="t-score" id="cardScore"></p>
+          <p><a href="#" id="againBtn">make another</a></p>
+        </div>
+        <p class="pencil" id="history"></p>
+      </div>
+      <p class="caption"><b>Plate VI <span>of VI</span></b> <i>A cup, with coffee in it.</i></p>
+    </section>
+  </div>
+
+  <!-- <div class="drop"></div>  moved the drip to the canvas -->
+  <canvas id="fx"></canvas>
+  <p class="credit">icons by small.smiles from flaticon.com</p>
+
+  <audio id="hiss" src="assets/audio/hiss.wav" loop></audio>
+  <audio id="pourSnd" src="assets/audio/pour.wav" loop></audio>
+  <audio id="crunch" src="assets/audio/crunch.wav"></audio>
+  <audio id="drip" src="assets/audio/drip.wav"></audio>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
