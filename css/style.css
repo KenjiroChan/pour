@@ -30,7 +30,7 @@ a { color: #4f4c46; }
 .note.warn { color: #d22732; }
 .scene-1 .note { left: 11vw; top: 22vh; }   /* just eyeballed these */
 .scene-5 .note { display: none; }
-.thought { position: fixed; top: 11vh; width: 100%; text-align: center; font-family: 'Kalam', cursive; font-weight: 300; font-size: 25px; color: #9c958b; z-index: 30; }
+.thought { position: fixed; top: 11vh; left: 32vw; width: 58vw; text-align: center; font-family: 'Kalam', cursive; font-weight: 300; font-size: 25px; color: #9c958b; z-index: 30; }
 
 /* the 5 plates sit side by side and js slides them */
 #world {
@@ -113,7 +113,7 @@ a { color: #4f4c46; }
   .frame { left: 4vw; right: 4vw; top: 9vh; }
   .stage { left: 4vw; right: 4vw; height: 52vh; bottom: 20vh; }
   .note, .scene-1 .note { left: 8vw; top: 11vh; width: 80vw; font-size: 19px; }
-  .thought { top: 20vh; font-size: 20px; }
+  .thought { top: 20vh; left: 0; width: 100%; font-size: 20px; }
   .caption { left: 6vw; font-size: 17px; }
   .credit { left: 6vw; font-size: 11px; }
   #weather { display: none; }
