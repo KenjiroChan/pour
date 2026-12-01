@@ -130,7 +130,6 @@ function grind() {
   else if (mx > cx && my >= cy) q = 1
   else if (mx <= cx && my >= cy) q = 2
   else q = 3
-  //console.log(q)
   if (q == quarter) return
   if (quarter == -1) { quarter = q; lastQ = 0; return }   // just pressed down, dont time this one
   let step = (q - quarter + 4) % 4   
