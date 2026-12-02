@@ -47,7 +47,7 @@ function goScene(n) {
   if (n == 2) { temp = 72; inBand = 0; results.over = 0; $("bracket").style.bottom = (bean.lo - 70) / 30 * 100 + "%"; $("bracket").style.height = (bean.hi - bean.lo) / 30 * 100 + "%"; $("bracketText").innerHTML = bean.lo + "-" + bean.hi + "° for " + bean.name.split(" ")[0] }
   if (n == 3) { phase = "bloom"; poured = 0; level = 0; spilled = 0; results.interrupt = 0; results.overflow = 0 }
   if (n == 4) {
-    $("plateNo3").innerHTML = "Plate V <span>of VI</span>"
+    $("plateNo3").innerHTML = "Plate 5 <span>of 6</span>"
     $("plateTitle3").innerHTML = "The dripper, dripping. Do not touch."
     waitT = 0; rate = Math.max(level, 1) / 12; results.fidgets = 0
     let i = 1
@@ -539,8 +539,8 @@ $("againBtn").addEventListener("click", function (e) {
   $("card").className = "tasting"
   shownAt = 0
   results = {}
-  $("plateNo3").innerHTML = "Plate IV <span>of VI</span>"
-  $("plateTitle3").innerHTML = "The dripper, being filled."
+  $("plateNo3").innerHTML = "Plate 4 <span>of 6</span>"
+  $("plateTitle3").innerHTML = "Think of the day ahead as you wait."
   $("kettlePour").className = ""
   $("puddle").style.width = "0px"
   goScene(0)
